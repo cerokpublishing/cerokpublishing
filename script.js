@@ -12,6 +12,25 @@ nav.addEventListener('click', e => {
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Review image lightbox
+document.querySelectorAll('a.zoom').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    let dlg = document.getElementById('lightbox');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'lightbox';
+      dlg.innerHTML = '<button type="button" aria-label="Close">Close</button><img alt="">';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', ev => { if (ev.target !== dlg.querySelector('img')) dlg.close(); });
+    }
+    const img = dlg.querySelector('img');
+    img.src = a.href;
+    img.alt = a.querySelector('img').alt;
+    dlg.showModal();
+  });
+});
+
 // Contact form (only on contact.html)
 const form = document.getElementById('quote-form');
 if (form) {
