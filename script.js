@@ -31,46 +31,47 @@ document.querySelectorAll('a.zoom').forEach(a => {
   });
 });
 
-// Contact form (only on contact.html)
+// Forms: send visitors to the thank-you page after submitting
+document.querySelectorAll('.next-url').forEach(i => { i.value = new URL('thank-you.html', location.href).href; });
+
+// Quote form
 const form = document.getElementById('quote-form');
 if (form) {
   const SERVICES = {"Editorial": ["Beta Reading", "Complete Editing", "Proofreading", "Book Formatting"], "Book Design": ["Book Cover Design", "Book Mockup Design", "Author Media Kit Design"], "Book Publishing Support": ["Self-Publishing", "Traditional Publishing", "Hybrid Publishing", "Web-Novel Publishing"], "Positioning & Optimization": ["Complete SEO", "Book SEO", "Amazon Listing Optimization", "Metadata, Keywords and Categories"], "Reader Engagement": ["Goodreads", "BookFunnel", "Author Spotlight", "Social Media Content", "Book Trailer Production"], "Marketing": ["Amazon Ads", "Meta Ads", "Book Promotion and Marketing Strategies"], "Author Branding": ["Author Website", "Landing Page", "Sales Funnel", "Author Branding"]};
+  const MAX_FILES = 5, MAX_TOTAL_MB = 10;
   const division = document.getElementById('division');
   const service = document.getElementById('service');
+  const files = document.getElementById('files');
+  const list = document.getElementById('file-list');
+  const consent = document.getElementById('consent');
   const note = document.getElementById('form-note');
 
   function fillServices() {
-    const list = SERVICES[division.value] || [];
+    const items = SERVICES[division.value] || [];
     service.innerHTML = '';
     const first = document.createElement('option');
     first.value = '';
-    first.textContent = list.length ? 'Not sure yet' : 'Select a division first';
+    first.textContent = items.length ? 'Not sure yet' : 'Select a division first';
     service.appendChild(first);
-    list.forEach(s => { const o = document.createElement('option'); o.textContent = s; service.appendChild(o); });
-    service.disabled = !list.length;
+    items.forEach(s => { const o = document.createElement('option'); o.textContent = s; service.appendChild(o); });
+    service.disabled = !items.length;
   }
   division.addEventListener('change', fillServices);
-
-  // Prefill from links such as contact.html?division=Book+Design
   const wanted = new URLSearchParams(location.search).get('division');
   if (wanted && SERVICES[wanted]) { division.value = wanted; fillServices(); }
 
-  // Opens the visitor's email app with the enquiry filled in
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    if (!d.get('name').trim() || !d.get('email').trim() || !d.get('division') || !d.get('message').trim()) {
-      note.textContent = 'Please fill in your name, email, service division and project description.';
-      return;
-    }
-    const lines = [
-      ['Enquiry type', d.get('type')], ['Name', d.get('name')], ['Email', d.get('email')],
-      ['Division', d.get('division')], ['Service', d.get('service')], ['Book title', d.get('title')],
-      ['Genre', d.get('genre')], ['Word count', d.get('words')], ['Deadline', d.get('deadline')]
-    ].filter(l => l[1]).map(l => l[0] + ': ' + l[1]);
-    const body = lines.join('\n') + '\n\n' + d.get('message');
-    const subject = d.get('type') + ': ' + d.get('division');
-    window.location.href = 'mailto:cerokpublishing@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    note.textContent = 'Your email app should open with the enquiry ready to send.';
+  function size(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  files.addEventListener('change', () => {
+    list.innerHTML = '';
+    const picked = Array.from(files.files);
+    picked.forEach(f => { const li = document.createElement('li'); li.textContent = f.name + ' (' + size(f.size) + ')'; list.appendChild(li); });
+    const total = picked.reduce((n, f) => n + f.size, 0);
+    let msg = '';
+    if (picked.length > MAX_FILES) msg = 'Please choose no more than ' + MAX_FILES + ' files.';
+    else if (total > MAX_TOTAL_MB * 1048576) msg = 'Your files total ' + size(total) + '. Please keep them under ' + MAX_TOTAL_MB + ' MB in total.';
+    files.setCustomValidity(msg);
+    note.textContent = msg;
+    consent.required = picked.length > 0;
   });
+  form.addEventListener('submit', () => { note.textContent = ''; });
 }
