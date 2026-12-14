@@ -240,3 +240,27 @@ nav .btn{margin-top:1rem}
 .jump{flex-wrap:nowrap;gap:.45rem;overflow-x:auto;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}
 .jump a{white-space:nowrap;padding:.35rem .85rem;font-size:.9rem}
 @media(max-width:560px){.hero-home{background:linear-gradient(180deg,rgba(22,34,63,.93),rgba(22,34,63,.85)),url(images/hero-bookshelf.jpg) center/cover no-repeat}}
+
+/* ---- v5: services drop-down and dedicated service pages ---- */
+.has-sub{position:relative;display:flex;align-items:center;gap:.1rem;padding:.9rem 0}
+.has-sub>a.current{border-bottom-color:var(--gold)}
+.sub-toggle{display:inline-grid;place-items:center;min-width:32px;min-height:32px;padding:0;border:0;background:none;color:var(--navy);cursor:pointer}
+.sub-toggle svg{transition:transform .2s}
+.has-sub.open .sub-toggle svg{transform:rotate(180deg)}
+.submenu{display:none;position:absolute;top:100%;left:-.8rem;z-index:30;min-width:280px;margin:0;padding:.5rem;list-style:none;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:0 0 10px 10px;box-shadow:0 16px 32px rgba(22,34,63,.18)}
+.submenu a{display:block;padding:.6rem .9rem;border:0!important;border-radius:6px;white-space:nowrap}
+.submenu a:hover,.submenu a[aria-current="page"]{background:var(--panel);color:var(--navy)}
+@media(min-width:961px){.has-sub:hover .submenu,.has-sub:focus-within .submenu,.has-sub.open .submenu{display:block}.has-sub:hover .sub-toggle svg{transform:rotate(180deg)}}
+@media(max-width:960px){
+.has-sub{flex-wrap:wrap;padding:0;border-bottom:1px solid var(--line)}
+.has-sub>a{flex:1;border-bottom:0!important}
+.sub-toggle{min-width:48px;min-height:48px}
+.submenu{position:static;width:100%;min-width:0;margin:0 0 .6rem;padding:0 0 0 .6rem;border:0;border-left:3px solid var(--gold);border-radius:0;box-shadow:none}
+.has-sub.open .submenu{display:block}
+.submenu a{padding:.8rem .6rem;white-space:normal}
+}
+.crumb{margin-bottom:.8rem;font-size:.95rem;color:#dbe2f0}
+.crumb a{color:#fff}
+.crumb span{padding:0 .3rem;color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 1.2rem;margin-bottom:1rem}
+.tags span{padding:.1rem .6rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--muted)}
