@@ -34,6 +34,32 @@ document.querySelectorAll('a.zoom').forEach(a => {
 // Forms: send visitors to the thank-you page after submitting
 document.querySelectorAll('.next-url').forEach(i => { i.value = new URL('thank-you.html', location.href).href; });
 
+// Pop-up forms
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+  const d = document.getElementById(b.dataset.open);
+  if (d) d.showModal();
+}));
+document.querySelectorAll('dialog.modal').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => d.close()));
+  const f = d.querySelector('input[type=file]');
+  if (f) {
+    const list = d.querySelector('.file-list');
+    const msgEl = d.querySelector('.form-note');
+    f.addEventListener('change', () => {
+      list.innerHTML = '';
+      const picked = Array.from(f.files);
+      picked.forEach(x => { const li = document.createElement('li'); li.textContent = x.name + ' (' + (x.size > 1048576 ? (x.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(x.size / 1024)) + ' KB') + ')'; list.appendChild(li); });
+      const total = picked.reduce((n, x) => n + x.size, 0);
+      let msg = '';
+      if (picked.length > 2) msg = 'Please choose no more than 2 files.';
+      else if (total > 10 * 1048576) msg = 'Your files are over 10 MB in total. Please send a smaller file.';
+      f.setCustomValidity(msg);
+      msgEl.textContent = msg;
+    });
+  }
+});
+
 // Quote form
 const form = document.getElementById('quote-form');
 if (form) {

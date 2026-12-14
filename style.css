@@ -264,3 +264,31 @@ nav .btn{margin-top:1rem}
 .crumb span{padding:0 .3rem;color:var(--gold)}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 1.2rem;margin-bottom:1rem}
 .tags span{padding:.1rem .6rem;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--muted)}
+
+/* ---- v6: editorial offer, pricing card and pop-up form ---- */
+.offer{background:#fbf5e6}
+.offer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.5rem;align-items:stretch}
+.offer-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(1.5rem,4vw,2.4rem);background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px}
+.offer-card h2{font-size:clamp(1.5rem,3.5vw,2rem)}
+.offer-card h3{font-size:clamp(1.4rem,3vw,1.75rem)}
+.offer-card h4{font:700 1.1rem var(--sans);margin:0 0 .8rem}
+.offer-card .btn{margin-top:auto}
+.pill{display:inline-block;margin-bottom:.9rem;padding:.2rem .8rem;border:1px solid var(--gold);border-radius:999px;font-size:.85rem;font-weight:600;color:var(--gold-dark)}
+.lbl2{margin-bottom:.4rem;font-weight:700}
+.ticks{list-style:none;margin:0 0 1.5rem;padding:0}
+.ticks li{position:relative;padding:.25rem 0 .25rem 1.7rem}
+.ticks li::before{content:"\2713";position:absolute;left:0;color:var(--gold-dark);font-weight:700}
+.price-card{background:var(--navy);border-color:var(--navy);color:#fff}
+.price-card p{color:#dbe2f0}
+.price{margin:.2rem 0 .3rem;color:var(--gold)!important;font:700 clamp(2.4rem,7vw,3.4rem)/1.1 var(--serif)}
+.price small{font-size:1.1rem;font-weight:400;color:#dbe2f0}
+.price-card .examples{font-weight:600;color:#fff;margin-bottom:1.5rem}
+.modal{width:min(92vw,520px);max-height:92vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--navy)}
+.modal::backdrop{background:rgba(10,16,32,.72)}
+.modal-box{position:relative;max-height:92vh;overflow:auto;padding:clamp(1.4rem,4vw,2rem)}
+.modal-box h2{padding-right:2.5rem;font-size:1.5rem}
+.modal-close{position:absolute;top:.6rem;right:.6rem;width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer}
+.modal-close:hover{background:var(--gold)}
+.modal .qform{padding:0;border:0;border-radius:0}
+.modal .fields{grid-template-columns:1fr;margin:1.2rem 0}
+@media(max-width:960px){.offer-grid{grid-template-columns:1fr}}
