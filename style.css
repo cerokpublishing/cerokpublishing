@@ -301,3 +301,9 @@ nav .btn{margin-top:1rem}
 .promo-card .ticks{margin-bottom:1.3rem}
 .promo-form h2{font-size:1.5rem}
 @media(max-width:560px){.promo .btn{width:100%}}
+
+/* ---- v8: form result message, lighter media ---- */
+.sent{padding:1.2rem 0;text-align:left}
+.sent h2{font-size:1.6rem}
+video{background:var(--navy)}
+.form-note a{color:var(--gold-dark);font-weight:700}

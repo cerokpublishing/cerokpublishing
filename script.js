@@ -77,6 +77,64 @@ if (promo) {
   if (!skip) setTimeout(() => { if (!document.querySelector('dialog[open]')) promo.showModal(); }, 15000);
 }
 
+// Form sending: our own server function first, FormSubmit as a back-up, a friendly message last
+const toB64 = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(file); });
+const pretty = k => { const t = k.replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+const timed = (url, opts) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 40000); return fetch(url, Object.assign({ signal: c.signal }, opts)).finally(() => clearTimeout(t)); };
+
+async function sendForm(f) {
+  const fd = new FormData(f);
+  const subject = fd.get('_subject') || 'Website enquiry';
+  const fields = {}, files = [];
+  for (const [k, v] of fd.entries()) {
+    if (k.charAt(0) === '_') continue;
+    if (v instanceof File) { if (v.size) files.push(v); continue; }
+    if (String(v).trim()) fields[pretty(k)] = String(v);
+  }
+  try {
+    const attachments = await Promise.all(files.map(async x => ({ filename: x.name, content: await toB64(x) })));
+    const r = await timed('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject, fields, attachments, _honey: fd.get('_honey') || '' }) });
+    if (r.ok) return true;
+  } catch (e) {}
+  try {
+    const out = new FormData(f);
+    out.delete('_next');
+    const r = await timed(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: out, headers: { Accept: 'application/json' } });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && String(d.success) === 'true') return true;
+  } catch (e) {}
+  return false;
+}
+
+document.querySelectorAll('form[action^="https://formsubmit.co"]').forEach(f => {
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const btn = f.querySelector('button[type=submit]');
+    const note = f.querySelector('.form-note');
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    if (note) note.textContent = '';
+    const ok = await sendForm(f);
+    if (ok) {
+      const box = document.createElement('div');
+      box.className = 'sent';
+      box.setAttribute('role', 'status');
+      box.innerHTML = '<h2>Thank you</h2><p>Your message has been sent to Cerok Publishing. We will reply by email.</p>';
+      if (f.closest('dialog')) Array.from(f.parentElement.children).forEach(c => { if (c.tagName !== 'BUTTON') c.hidden = true; });
+      f.parentElement.appendChild(box);
+      f.hidden = true;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      const d = new FormData(f);
+      const lines = []; d.forEach((v, k) => { if (k.charAt(0) !== '_' && !(v instanceof File) && String(v).trim()) lines.push(pretty(k) + ': ' + v); });
+      const href = 'mailto:cerokpublishing@gmail.com?subject=' + encodeURIComponent(d.get('_subject') || 'Website enquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
+      if (note) note.innerHTML = 'We could not send this just now. Please try again in a moment, or <a href="' + href + '">email us directly</a> (attach your files to that email). Your details are still here.';
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+});
+
 // Quote form
 const form = document.getElementById('quote-form');
 if (form) {

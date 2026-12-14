@@ -1,0 +1,16 @@
+FORM EMAILS (optional upgrade, takes about 5 minutes)
+
+The forms already work through FormSubmit. To make delivery faster and more reliable,
+the site can also send enquiries (with attached files) through its own function on Vercel.
+
+1. Create a free account at resend.com using cerokpublishing@gmail.com.
+2. In Resend, create an API key (Sending access).
+3. In Vercel, open your project > Settings > Environment Variables and add:
+      Name: RESEND_API_KEY     Value: the key you copied
+4. Redeploy the site (push the files to GitHub again, or press Redeploy in Vercel).
+
+Notes
+- Keep the "api" folder (api/submit.js) in the root of your GitHub repository, next to index.html.
+- Until you add the key, the site automatically uses FormSubmit as before.
+- This route accepts attachments up to about 3 MB in total. Larger files go through FormSubmit.
+- Enquiries arrive from "Cerok Publishing Website", and pressing Reply writes to the client.
