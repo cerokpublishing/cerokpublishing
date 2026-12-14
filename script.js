@@ -60,6 +60,23 @@ document.querySelectorAll('dialog.modal').forEach(d => {
   }
 });
 
+// Timed offer pop-up (15 seconds after the page opens)
+const promo = document.getElementById('promo-dialog');
+if (promo) {
+  const KEY = 'cerok_promo_seen', DAYS = 7;
+  let skip = false;
+  try { const t = Number(localStorage.getItem(KEY)); if (t && Date.now() - t < DAYS * 86400000) skip = true; } catch (e) {}
+  const remember = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+  promo.addEventListener('close', remember);
+  promo.querySelector('form').addEventListener('submit', remember);
+  document.getElementById('promo-claim').addEventListener('click', () => {
+    promo.querySelector('.promo-card').hidden = true;
+    promo.querySelector('.promo-form').hidden = false;
+    promo.querySelector('input[name=name]').focus();
+  });
+  if (!skip) setTimeout(() => { if (!document.querySelector('dialog[open]')) promo.showModal(); }, 15000);
+}
+
 // Quote form
 const form = document.getElementById('quote-form');
 if (form) {
