@@ -328,3 +328,16 @@ video{background:var(--navy)}
 .back{display:inline-block;margin-top:.5rem;font-size:.95rem;color:var(--muted)}
 @media(min-width:961px) and (max-width:1180px){nav{gap:1rem}nav a:not(.btn){font-size:.95rem}}
 @media(max-width:760px){.expert-hero{grid-template-columns:1fr}.expert-hero .avatar{max-width:300px}}
+
+/* ---- v10: experts hero image, four-person grid, personal brand links ---- */
+.experts-hero{padding-block:clamp(4rem,10vw,7rem);background:linear-gradient(105deg,rgba(22,34,63,.95) 0%,rgba(22,34,63,.86) 55%,rgba(22,34,63,.72) 100%),url(images/hero-bookshelf.jpg) 30% 82%/cover no-repeat}
+.experts-hero h1{max-width:22ch}
+.experts-hero p{max-width:48ch}
+.experts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.expert-card .avatar{aspect-ratio:4/5}
+.expert-card .social-icons{margin:.2rem 0 1.1rem}
+.brandlinks{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1rem 0 .4rem;padding:0}
+.brandlinks a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem 1rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none}
+.brandlinks a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.brandlinks svg{width:18px;height:18px;fill:currentColor}
+.portfolio-link{margin-top:1.4rem}
