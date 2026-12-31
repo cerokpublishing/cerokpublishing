@@ -135,6 +135,16 @@ document.querySelectorAll('form[action^="https://formsubmit.co"]').forEach(f => 
   });
 });
 
+// Buttons that open the free two-chapter review pop-up
+document.querySelectorAll('[data-open-promo]').forEach(b => b.addEventListener('click', () => {
+  const p = document.getElementById('promo-dialog');
+  if (!p) return;
+  p.querySelector('.promo-card').hidden = true;
+  p.querySelector('.promo-form').hidden = false;
+  p.showModal();
+  p.querySelector('input[name=name]').focus();
+}));
+
 // Quote form
 const form = document.getElementById('quote-form');
 if (form) {
